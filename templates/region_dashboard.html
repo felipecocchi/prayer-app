@@ -21,7 +21,11 @@
         <tr>
             <td>{{request.name if request.name else 'Anônimo'}}</td>
             <td>{{request.title}}</td>
-            <td>{{request.request}}</td>
+            <td>
+                {{ request.request[:60] }}{% if request.request|length > 60 %}...
+                <a href="#" data-bs-toggle="modal" data-bs-target="#modal-{{ request.id }}">ver mais</a>
+                {% endif %}
+            </td>
             <td>{{request.status}}</td>
             <td>{{request.timestamp|horario_atlanta}} (ET)</td>
             <td>
@@ -31,6 +35,19 @@
                 </form>
             </td>
         </tr>
+            <div class="modal fade" id="modal-{{ request.id }}" tabindex="-1">
+                <div class="modal-dialog">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h5 class="modal-title">{{ request.title }}</h5>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                        </div>
+                        <div class="modal-body">
+                            <p>{{ request.request }}</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
         {% endfor %}
     </tbody>
 </table>
