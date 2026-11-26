@@ -10,7 +10,6 @@ Leader-to-Region model change, the auth structure, the database schema) were
 made by me; AI helped me implement and troubleshoot them.
 """
 
-import email
 
 from zoneinfo import ZoneInfo
 from flask import Flask,render_template, request, redirect, session, flash
