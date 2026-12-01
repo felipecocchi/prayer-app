@@ -16,12 +16,13 @@ Prayer requests are often deeply personal, and the traditional process (writing 
 git clone https://github.com/felipecocchi/prayer-app.git
 cd prayer-app
 python -m venv venv
-venv\Scripts\activate          # macOS/Linux: source venv/bin/activate
+source venv/bin/activate       # Windows: venv\Scripts\activate
 pip install -r requirements.txt
-copy .env.example .env         # macOS/Linux: cp .env.example .env
+cp .env.example .env           # Windows: copy .env.example .env
 python app.py
 ```
 
+The `.env` file is not in the repository on purpose, because it holds secrets, so this step creates it from the example.
 Before running, open `.env` and set a long random `SECRET_KEY`, plus an `ADMIN_USERNAME` and `ADMIN_PASSWORD` of your choice. On the first start with an empty database, the app creates the tables and that first admin account. Then open http://127.0.0.1:5000, log in at `/login`, and add regions from the "Equipe" page. Leave `SENDGRID_API_KEY` empty and the app will print each email it would have sent to the terminal instead of sending it.
 
 ## Files
